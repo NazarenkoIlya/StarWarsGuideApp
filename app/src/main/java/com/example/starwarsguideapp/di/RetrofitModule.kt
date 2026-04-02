@@ -1,7 +1,8 @@
 package com.example.starwarsguideapp.di
 
 import com.example.starwarsguideapp.data.service.CharacterService
-import com.example.starwarsguideapp.data.service.CharacterListService
+import com.example.starwarsguideapp.data.service.FilmService
+import com.example.starwarsguideapp.data.service.SpeciesService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -41,12 +42,18 @@ object RetrofitModule {
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 
-    @Provides
-    fun provideCharactersService(retrofit: Retrofit): CharacterListService =
-        retrofit.create(CharacterListService::class.java)
 
     @Provides
     fun provideCharacterService(retrofit: Retrofit): CharacterService =
         retrofit.create(CharacterService::class.java)
+
+    @Provides
+    fun provideFilmService(retrofit: Retrofit): FilmService =
+        retrofit.create(FilmService::class.java)
+
+    @Provides
+    fun provideSpeciesService(retrofit: Retrofit) : SpeciesService =
+        retrofit.create(SpeciesService::class.java)
+
 }
 

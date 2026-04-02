@@ -4,7 +4,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.starwarsguideapp.presentation.screens.character.state.InfoItem
+import com.example.starwarsguideapp.common.model.InfoItem
 
 @Composable
 fun BasicInformationComponent(

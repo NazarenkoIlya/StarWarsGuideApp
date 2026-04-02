@@ -1,6 +1,8 @@
 package com.example.starwarsguideapp.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,17 +18,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.starwarsguideapp.presentation.navigation.Screen
 import com.example.starwarsguideapp.presentation.screens.characterlist.state.CharacterInfoItem
 
 
 @Composable
 fun CharacterListItemCard(
-    infoItem: CharacterInfoItem = CharacterInfoItem()
+    infoItem: CharacterInfoItem = CharacterInfoItem(),
+    navigateTo: (String) -> Unit = {}
 ) {
+
     Card(
         modifier = Modifier
             .padding(horizontal = 2.dp, vertical = 5.dp)
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            .clickable {
+                navigateTo(
+                    Screen.Character.createRoute(
+                        id = infoItem.id,
+                        name = infoItem.name
+                    )
+                )
+            },
 
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp,

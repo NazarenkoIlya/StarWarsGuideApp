@@ -15,7 +15,7 @@ class ResourcesManager @Inject constructor(
 
     fun getString(
         @StringRes id: Int,
-        vararg @SuppressLint("SupportAnnotationUsage") @StringRes s: String,
+        @SuppressLint("SupportAnnotationUsage") @StringRes vararg s: String,
 
         ): String {
         return context.resources.getString(id, *s)

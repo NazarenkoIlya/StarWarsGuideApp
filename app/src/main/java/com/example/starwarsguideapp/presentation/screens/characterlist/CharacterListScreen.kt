@@ -40,6 +40,7 @@ import com.example.starwarsguideapp.R
 import com.example.starwarsguideapp.common.model.ScreenState
 import com.example.starwarsguideapp.presentation.components.BasicInformationItemCard
 import com.example.starwarsguideapp.presentation.components.CharacterListItemCard
+import com.example.starwarsguideapp.presentation.components.ErrorInformationComponent
 import com.example.starwarsguideapp.presentation.screens.character.CharacterView
 import com.example.starwarsguideapp.presentation.screens.characterlist.state.CharacterListUIState
 
@@ -76,6 +77,7 @@ fun CharacterListScreen(
 
             CharacterListView(
                 state = state,
+                navigateTo = navigateTo,
                 modifier = Modifier.padding(innerPadding)
             )
         }
@@ -86,6 +88,7 @@ fun CharacterListScreen(
 @Composable
 fun CharacterListView(
     state: CharacterListUIState = CharacterListUIState(state = ScreenState.Success),
+    navigateTo: (String) -> Unit = {},
     @SuppressLint("ModifierParameter") modifier: Modifier = Modifier
 ) {
 
@@ -96,9 +99,8 @@ fun CharacterListView(
             .fillMaxSize()
     ) {
         when (state.state) {
-            is ScreenState.Error -> Text(
-                state.state.message,
-                color = MaterialTheme.colorScheme.error
+            is ScreenState.Error -> ErrorInformationComponent(
+                errorText = state.state.message
             )
 
             ScreenState.Loading -> CircularProgressIndicator(
@@ -129,7 +131,10 @@ fun CharacterListView(
                             items = state.characterList,
                         )
                         { info ->
-                            CharacterListItemCard(info)
+                            CharacterListItemCard(
+                                infoItem = info,
+                                navigateTo = navigateTo
+                            )
                         }
                     }
 
@@ -138,8 +143,6 @@ fun CharacterListView(
         }
 
     }
-
-
 }
 
 @Composable

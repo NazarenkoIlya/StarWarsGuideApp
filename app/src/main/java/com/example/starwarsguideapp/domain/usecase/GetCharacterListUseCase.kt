@@ -1,16 +1,16 @@
 package com.example.starwarsguideapp.domain.usecase
 
 import com.example.starwarsguideapp.domain.model.CharacterListItem
-import com.example.starwarsguideapp.domain.repository.CharacterListRepository
+import com.example.starwarsguideapp.domain.repository.CharacterRepository
 import okio.IOException
 import javax.inject.Inject
 
 class GetCharacterListUseCase @Inject constructor(
-    private val characterListRepository: CharacterListRepository
+    private val characterRepository: CharacterRepository
 ) {
     suspend operator fun invoke(page: Int): Result<List<CharacterListItem>> {
         return try {
-            val characters = characterListRepository.getAllCharacters(page)
+            val characters = characterRepository.getAllCharacters(page)
             Result.success(characters)
         } catch (e: IOException) {
             Result.failure(Exception("Network error: ${e.message}"))

@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.starwarsguideapp.presentation.screens.character.state.InfoItem
+import com.example.starwarsguideapp.common.model.InfoItem
 
 
 @Composable

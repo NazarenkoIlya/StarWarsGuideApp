@@ -1,5 +1,6 @@
 package com.example.starwarsguideapp.presentation.screens.characterlist
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -69,6 +70,8 @@ class CharacterListViewModel @Inject constructor(
                     state = ScreenState.Error(it.message ?: "Unknown error")
                 )
             }
+
+        Log.d("AAAAA", "getCharacters: ${state}")
         return state
     }
 }

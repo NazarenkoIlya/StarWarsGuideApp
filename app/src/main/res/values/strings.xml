@@ -4,4 +4,13 @@
     <string name="no_name">No Name</string>
     <string name="character_info">"Height: %1$s, Mass: %2$s, Hair: %3$s, Eyes: %4$s "</string>
     <string name="search_characters">Search characters…</string>
+    <string name="basic_information">Basic Information</string>
+
+    <string name="height">Height</string>
+    <string name="mass">Mass</string>
+    <string name="birth_year">Birth Year</string>
+    <string name="gender">Gender</string>
+
+    <string name="species">Species</string>
+    <string name="films">Films</string>
 </resources>
