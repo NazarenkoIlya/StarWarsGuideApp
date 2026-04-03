@@ -13,6 +13,17 @@ data class CharacterDetails(
     val species: List<Int>,
 )
 
+fun CharacterDetails.toCharacterListItem(): CharacterListItem {
+    return CharacterListItem(
+        id = id,
+        name = name,
+        height = height,
+        mass = mass,
+        hairColor = hairColor,
+        eyeColor = eyeColor
+    )
+}
+
 data class CharacterListItem(
     val id: Int,
     val name: String,

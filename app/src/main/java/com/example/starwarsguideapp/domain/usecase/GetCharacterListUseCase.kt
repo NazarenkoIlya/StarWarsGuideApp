@@ -27,28 +27,9 @@ class GetCharacterListUseCase @Inject constructor(
                 is PageLoadingResult.Error -> {
 
                     val cachedCharacters = databaseCharacterRepository.getAllCharacters()
-                    if (cachedCharacters.isNotEmpty()) {
-                        emit(
-                            PageLoadingResult.Success(
-                                characters = cachedCharacters.map {
-                                    CharacterDetails(
-                                        id = it.id,
-                                        name = it.name,
-                                        height = it.height,
-                                        mass = it.mass,
-                                        hairColor = it.hairColor,
-                                        eyeColor = it.eyeColor,
-                                        birthYear = it.birthYear,
-                                        gender = it.gender,
-                                        films = it.films,
-                                        species = it.species
-                                    )
-                                }
-                            )
-                        )
-                    } else {
-                        emit(result)
-                    }
+                    if (cachedCharacters.isNotEmpty()) emit(PageLoadingResult.Success(characters = cachedCharacters))
+                    else emit(result)
+
                 }
 
                 PageLoadingResult.Loading -> emit(result)

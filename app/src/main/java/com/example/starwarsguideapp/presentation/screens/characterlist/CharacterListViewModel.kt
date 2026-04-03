@@ -6,6 +6,7 @@ import com.example.starwarsguideapp.R
 import com.example.starwarsguideapp.common.model.ScreenState
 import com.example.starwarsguideapp.common.model.ScreenState.*
 import com.example.starwarsguideapp.domain.model.CharacterDetails
+import com.example.starwarsguideapp.domain.model.CharacterListItem
 import com.example.starwarsguideapp.domain.model.PageLoadingResult
 import com.example.starwarsguideapp.domain.usecase.GetCharacterListUseCase
 import com.example.starwarsguideapp.domain.usecase.GetSearchCharactersUseCase
@@ -65,19 +66,7 @@ class CharacterListViewModel @Inject constructor(
                     _state.update {
                         it.copy(
                             state = ScreenState.Success,
-                            characterList = characterList.map { character ->
-                                CharacterInfoItem(
-                                    id = character.id,
-                                    name = character.name,
-                                    info = resourcesManager.getString(
-                                        R.string.character_info,
-                                        character.height,
-                                        character.mass,
-                                        character.hairColor,
-                                        character.eyeColor
-                                    )
-                                )
-                            },
+                            characterList = characterList.map { character -> character.mapToCharacterInfoItem() },
                             isSearching = false
                         )
                     }
@@ -186,4 +175,17 @@ class CharacterListViewModel @Inject constructor(
         }
     }
 
+    private fun CharacterListItem.mapToCharacterInfoItem(): CharacterInfoItem {
+        return CharacterInfoItem(
+            id = id,
+            name = name,
+            info = resourcesManager.getString(
+                R.string.character_info,
+                height,
+                mass,
+                hairColor,
+                eyeColor
+            )
+        )
+    }
 }

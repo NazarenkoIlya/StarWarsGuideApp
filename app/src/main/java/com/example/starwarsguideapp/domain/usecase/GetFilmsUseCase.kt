@@ -13,23 +13,20 @@ class GetFilmsUseCase @Inject constructor(
     suspend operator fun invoke(ids: List<Int>): Result<List<Film>> {
         return try {
 
-            val films = ids.map {
-                    filmRepository.getFilm(it)
-                }
+            val films = ids.map { filmRepository.getFilm(it) }
             films.forEach { film -> databaseFilmRepository.insertFilm(film) }
-
             if (films.isEmpty()) return Result.failure(Exception("No species information available"))
-
             Result.success(films)
-        } catch (e: IOException) {
-            val films = ids.mapNotNull { id -> databaseFilmRepository.getFilm(id) }
 
+        } catch (e: IOException) {
+
+            val films = ids.mapNotNull { id -> databaseFilmRepository.getFilm(id) }
             if (films.isNotEmpty()) Result.success(films)
             else Result.failure(Exception("Network error: ${e.message}"))
+
         } catch (e: Exception) {
 
             val films = ids.mapNotNull { id -> databaseFilmRepository.getFilm(id) }
-
             if (films.isNotEmpty()) Result.success(films)
             else Result.failure(Exception("Failed to load characters: ${e.message}"))
         }

@@ -7,5 +7,4 @@ import retrofit2.http.Path
 interface FilmService {
     @GET("films/{id}")
     suspend fun getFilm(@Path("id") id: Int): FilmDto
-
 }

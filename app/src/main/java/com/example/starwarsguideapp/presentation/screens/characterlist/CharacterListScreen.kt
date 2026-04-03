@@ -1,7 +1,6 @@
 package com.example.starwarsguideapp.presentation.screens.characterlist
 
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,7 +55,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 fun CharacterListScreen(
     navigateTo: (String) -> Unit
 ) {
-
 
     val viewModel: CharacterListViewModel = hiltViewModel()
     val state by viewModel.state.collectAsState()
@@ -172,19 +170,6 @@ fun CharacterListView(
                             .distinctUntilChanged()
                             .collect { lastVisibleIndex ->
 
-                                Log.d("CCCCC", "CharacterListView: ${lastVisibleIndex}")
-                                Log.d("CCCCC", "CharacterListView: ${state.characterList.size - 1}")
-                                Log.d(
-                                    "CCCCC",
-                                    "CharacterListView: ${state.characterList.isNotEmpty()}"
-                                )
-                                Log.d(
-                                    "CCCCC", "CharacterListView: ${
-                                        lastVisibleIndex != null &&
-                                                lastVisibleIndex >= state.characterList.size - 3 &&
-                                                state.characterList.isNotEmpty()
-                                    }"
-                                )
                                 if (lastVisibleIndex != null &&
                                     lastVisibleIndex >= state.characterList.size - 1 &&
                                     state.characterList.isNotEmpty()
