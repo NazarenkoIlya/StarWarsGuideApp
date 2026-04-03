@@ -1,10 +1,10 @@
 package com.example.starwarsguideapp.di
 
-import com.example.starwarsguideapp.data.repository.CharacterRepositoryImpl
+import com.example.starwarsguideapp.data.model.room.dao.SpeciesDao
+import com.example.starwarsguideapp.data.repository.DatabaseSpeciesRepositoryImpl
 import com.example.starwarsguideapp.data.repository.SpeciesRepositoryImpl
-import com.example.starwarsguideapp.data.service.CharacterService
 import com.example.starwarsguideapp.data.service.SpeciesService
-import com.example.starwarsguideapp.domain.repository.CharacterRepository
+import com.example.starwarsguideapp.domain.repository.DatabaseSpeciesRepository
 import com.example.starwarsguideapp.domain.repository.SpeciesRepository
 import dagger.Module
 import dagger.Provides
@@ -23,6 +23,16 @@ object SpeciesModule {
     ): SpeciesRepository {
         return SpeciesRepositoryImpl(
             speciesService = speciesService
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideDatabaseSpeciesRepository(
+        speciesDao: SpeciesDao
+    ): DatabaseSpeciesRepository {
+        return DatabaseSpeciesRepositoryImpl(
+            speciesDao = speciesDao
         )
     }
 }

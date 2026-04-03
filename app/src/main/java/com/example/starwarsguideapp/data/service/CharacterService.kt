@@ -6,17 +6,16 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
 
-//interface CharacterService {
-//    @GET
-//    suspend fun getCharacter(
-//        @Url url: String
-//    ): CharacterDetailDto
-//}
 interface CharacterService {
 
     @GET("people/")
     suspend fun getCharacters(
         @Query("page") page: Int
+    ): CharacterListResponse
+
+    @GET("people/")
+    suspend fun getSearchCharacters(
+        @Query("search") query: String
     ): CharacterListResponse
 
     @GET("people/{id}")

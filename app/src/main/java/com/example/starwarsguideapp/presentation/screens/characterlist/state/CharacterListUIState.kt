@@ -10,5 +10,7 @@ data class CharacterInfoItem(
 
 data class CharacterListUIState(
     val state: ScreenState = ScreenState.Loading,
-    val characterList: List<CharacterInfoItem> = emptyList()
+    val characterList: List<CharacterInfoItem> = emptyList(),
+    val isLoadingNewPage: Boolean = false,
+    val isSearching: Boolean = false
 )
