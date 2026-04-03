@@ -1,4 +1,4 @@
-package com.example.starwarsguideapp.ui.theme
+package com.example.starwarsguideapp.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

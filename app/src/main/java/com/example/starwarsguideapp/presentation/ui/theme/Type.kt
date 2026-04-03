@@ -1,4 +1,4 @@
-package com.example.starwarsguideapp.ui.theme
+package com.example.starwarsguideapp.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
